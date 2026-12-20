@@ -20,3 +20,39 @@ themeBtn.addEventListener("click", () => {
 });
 
 renderTheme();
+
+const NAME_KEY = "student-dashboard:name";
+
+const greeting = document.getElementById("greeting");
+const nameForm = document.getElementById("name-form");
+const nameInput = document.getElementById("name-input");
+const forgetBtn = document.getElementById("forget-btn");
+
+let savedName = (localStorage.getItem(NAME_KEY) ?? "").trim();
+
+function renderGreeting() {
+  greeting.textContent = savedName === ""
+    ? "Welcome, student!"
+    : `Welcome back, ${savedName}!`;
+}
+
+nameForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const value = nameInput.value.trim();
+  if (value === "") return;
+  savedName = value;
+  localStorage.setItem(NAME_KEY, savedName);
+  nameInput.value = "";
+  renderGreeting();
+});
+
+forgetBtn.addEventListener("click", () => {
+  if (savedName === "") return;
+  if (confirm("Forget your saved name?")) {
+    localStorage.removeItem(NAME_KEY);
+    savedName = "";
+    renderGreeting();
+  }
+});
+
+renderGreeting();
