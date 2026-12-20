@@ -100,17 +100,41 @@ taskForm.addEventListener("submit", (event) => {
   addTask(text);
   taskInput.value = "";
 });
-
-function renderTasks() {
-  emptyMsg.textContent = "No tasks yet.";
-  emptyMsg.hidden = tasks.length > 0;
-
-  taskList.replaceChildren();
-  for (const task of tasks) {
-    const li = document.createElement("li");
-    li.textContent = task.text;
-    taskList.append(li);
+function toggleTask(id) {
+    tasks = tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
+    saveJSON(TASKS_KEY, tasks);
+    renderTasks();
   }
-}
+  
+  function deleteTask(id) {
+    tasks = tasks.filter((t) => t.id !== id);
+    saveJSON(TASKS_KEY, tasks);
+    renderTasks();
+  }
 
-renderTasks();
+  function renderTasks() {
+    emptyMsg.textContent = "No tasks yet.";
+    emptyMsg.hidden = tasks.length > 0;
+  
+    taskList.replaceChildren();
+    for (const task of tasks) {
+      const li = document.createElement("li");
+      if (task.done) li.classList.add("done");
+  
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = task.done === true;
+      checkbox.addEventListener("change", () => toggleTask(task.id));
+  
+      const span = document.createElement("span");
+      span.textContent = task.text;
+  
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.textContent = "Delete";
+      delBtn.addEventListener("click", () => deleteTask(task.id));
+  
+      li.append(checkbox, span, delBtn);
+      taskList.append(li);
+    }
+  }
