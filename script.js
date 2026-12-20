@@ -172,3 +172,27 @@ function toggleTask(id) {
       taskList.append(li);
     }
   }
+  const clock = document.getElementById("clock");
+const banner = document.getElementById("offline-banner");
+
+let clockId = null;
+
+function tick() {
+  clock.textContent = new Date().toLocaleTimeString();
+}
+
+function startClock() {
+  if (clockId !== null) clearInterval(clockId);
+  tick();
+  clockId = setInterval(tick, 1000);
+}
+
+function showStatus() {
+  banner.hidden = navigator.onLine;
+}
+
+window.addEventListener("online", showStatus);
+window.addEventListener("offline", showStatus);
+
+startClock();
+showStatus();
