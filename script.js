@@ -56,3 +56,61 @@ forgetBtn.addEventListener("click", () => {
 });
 
 renderGreeting();
+
+const TASKS_KEY = "student-dashboard:tasks";
+
+const taskForm = document.getElementById("task-form");
+const taskInput = document.getElementById("task-input");
+const emptyMsg = document.getElementById("empty-msg");
+const taskList = document.getElementById("task-list");
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw === null ? fallback : JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+function saveJSON(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    console.warn("Could not save", key);
+  }
+}
+
+const loadedTasks = loadJSON(TASKS_KEY, []);
+// لو القيمة JSON سليم بس مش list، نستخدم list فاضية
+let tasks = Array.isArray(loadedTasks)
+  ? loadedTasks.filter((t) => t && typeof t.text === "string")
+  : [];
+
+function addTask(text) {
+  tasks = [...tasks, { id: Date.now(), text: text, done: false }];
+  saveJSON(TASKS_KEY, tasks);
+  renderTasks();
+}
+
+taskForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = taskInput.value.trim();
+  if (text === "") return;
+  addTask(text);
+  taskInput.value = "";
+});
+
+function renderTasks() {
+  emptyMsg.textContent = "No tasks yet.";
+  emptyMsg.hidden = tasks.length > 0;
+
+  taskList.replaceChildren();
+  for (const task of tasks) {
+    const li = document.createElement("li");
+    li.textContent = task.text;
+    taskList.append(li);
+  }
+}
+
+renderTasks();
