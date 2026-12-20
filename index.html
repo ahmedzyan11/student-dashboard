@@ -33,7 +33,16 @@
         <input id="task-input" type="text" autocomplete="off">
         <button type="submit">Add task</button>
       </form>
-
+      <section class="card">
+        <form id="task-form">
+          <label for="task-input">New task</label>
+          <input id="task-input" type="text" autocomplete="off">
+          <button type="submit">Add task</button>
+        </form>
+      
+        <p id="empty-msg" hidden></p>
+        <ul id="task-list"></ul>
+      </section>
       <div class="row filters">
         <button type="button" class="filter-btn" data-filter="all">All</button>
         <button type="button" class="filter-btn" data-filter="pending">Pending</button>
