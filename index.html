@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+  <div id="offline-banner" class="banner" hidden>You are offline. Your changes are still saved on this device.</div>
+
+  <header class="top">
+    <h1 id="greeting">Welcome, student!</h1>
+    <div class="top-right">
+      <span id="clock" class="clock"></span>
+      <button id="theme-btn" type="button">Switch to dark</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <form id="name-form" class="row">
+        <label for="name-input">Your name</label>
+        <input id="name-input" type="text" autocomplete="off">
+        <button type="submit">Save name</button>
+        <button id="forget-btn" type="button">Forget me</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <form id="task-form" class="row">
+        <label for="task-input">New task</label>
+        <input id="task-input" type="text" autocomplete="off">
+        <button type="submit">Add task</button>
+      </form>
+
+      <div class="row filters">
+        <button type="button" class="filter-btn" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+        <button type="button" class="filter-btn" data-filter="done">Done</button>
+      </div>
+
+      <p id="empty-msg" class="empty" hidden></p>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
