@@ -8,6 +8,7 @@
 </head>
 <body>
   <div id="offline-banner" class="banner" hidden>You are offline. Your changes are still saved on this device.</div>
+  <div id="offline-banner" class="banner" hidden>You are offline. Your changes are still saved on this device.</div>
   <button id="theme-btn" type="button">Switch to dark</button>
   <header class="top">
     <h1 id="greeting">Welcome, student!</h1>
@@ -44,6 +45,11 @@
         <ul id="task-list"></ul>
       </section>
       <div class="row filters">
+        <button type="button" class="filter-btn" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+        <button type="button" class="filter-btn" data-filter="done">Done</button>
+      </div>
+      <div class="filters">
         <button type="button" class="filter-btn" data-filter="all">All</button>
         <button type="button" class="filter-btn" data-filter="pending">Pending</button>
         <button type="button" class="filter-btn" data-filter="done">Done</button>

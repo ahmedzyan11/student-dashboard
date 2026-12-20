@@ -131,3 +131,27 @@
     text-decoration: line-through;
     opacity: 0.6;
   }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  
+  .filter-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    font-weight: bold;
+  }
+  
+  [hidden] {
+    display: none !important;
+  }
+  .banner {
+    background: #fff3cd;
+    color: #5c4300;
+    border-bottom: 2px solid #5c4300;
+    padding: 12px 16px;
+    text-align: center;
+    font-weight: bold;
+  }
