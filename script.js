@@ -111,13 +111,47 @@ function toggleTask(id) {
     saveJSON(TASKS_KEY, tasks);
     renderTasks();
   }
+  const FILTERS = ["all", "pending", "done"];
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  
+  let filter = new URLSearchParams(location.search).get("filter") ?? "all";
+  if (!FILTERS.includes(filter)) filter = "all";
+  
+  function setFilter(next) {
+    filter = next;
+    const params = new URLSearchParams(location.search);
+    params.set("filter", next);
+    history.replaceState(null, "", `?${params}`);
+    renderTasks();
+  }
+  
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+  });
 
   function renderTasks() {
-    emptyMsg.textContent = "No tasks yet.";
-    emptyMsg.hidden = tasks.length > 0;
+    filterButtons.forEach((btn) => {
+      const isActive = btn.dataset.filter === filter;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+  
+    let visible = tasks;
+    if (filter === "pending") visible = tasks.filter((t) => !t.done);
+    if (filter === "done") visible = tasks.filter((t) => t.done);
+  
+    if (tasks.length === 0) {
+      emptyMsg.textContent = "No tasks yet.";
+      emptyMsg.hidden = false;
+    } else if (visible.length === 0) {
+      emptyMsg.textContent = "No tasks in this view.";
+      emptyMsg.hidden = false;
+    } else {
+      emptyMsg.hidden = true;
+    }
   
     taskList.replaceChildren();
-    for (const task of tasks) {
+    for (const task of visible) {
       const li = document.createElement("li");
       if (task.done) li.classList.add("done");
   

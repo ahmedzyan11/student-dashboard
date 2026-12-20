@@ -131,3 +131,19 @@
     text-decoration: line-through;
     opacity: 0.6;
   }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  
+  .filter-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    font-weight: bold;
+  }
+  
+  [hidden] {
+    display: none !important;
+  }
